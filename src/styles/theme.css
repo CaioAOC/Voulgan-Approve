@@ -1,0 +1,205 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Voulgan palette */
+  --voulgan-ink: #050505;
+  --voulgan-ink-soft: #111111;
+  --voulgan-panel: rgba(12, 12, 12, 0.84);
+  --voulgan-smoke: #6d6d6d;
+  --voulgan-steel: #b8b8b8;
+  --voulgan-silver: #ededed;
+  --voulgan-white: #ffffff;
+  --voulgan-border: rgba(255, 255, 255, 0.08);
+  --voulgan-glow: rgba(255, 255, 255, 0.16);
+
+  /* Compatibility aliases used across the app */
+  --soma-purple-primary: var(--voulgan-silver);
+  --soma-purple-secondary: var(--voulgan-steel);
+  --soma-purple-light: var(--voulgan-white);
+  --soma-purple-soft: var(--voulgan-smoke);
+
+  --soma-bg-dark: var(--voulgan-ink);
+  --soma-bg-card: var(--voulgan-panel);
+  --soma-white: #FFFFFF;
+  --soma-text-gray: rgba(255, 255, 255, 0.62);
+  --soma-border-gray: var(--voulgan-border);
+
+  --soma-success: #10B981;
+  --soma-error: #EF4444;
+  --soma-warning: #F59E0B;
+  --soma-info: #3B82F6;
+
+  /* Theme variables */
+  --font-size: 16px;
+  --background: var(--soma-bg-dark);
+  --foreground: var(--soma-white);
+  --card: var(--soma-bg-card);
+  --card-foreground: var(--soma-white);
+  --primary: var(--soma-purple-primary);
+  --primary-foreground: var(--soma-white);
+  --secondary: var(--soma-purple-secondary);
+  --muted: rgba(255, 255, 255, 0.1);
+  --muted-foreground: var(--soma-text-gray);
+  --destructive: var(--soma-error);
+  --destructive-foreground: var(--soma-white);
+  --border: var(--soma-border-gray);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-soma-purple-primary: var(--soma-purple-primary);
+  --color-soma-purple-secondary: var(--soma-purple-secondary);
+  --color-soma-purple-light: var(--soma-purple-light);
+  --color-soma-purple-soft: var(--soma-purple-soft);
+  --color-soma-success: var(--soma-success);
+  --color-soma-error: var(--soma-error);
+  --color-soma-warning: var(--soma-warning);
+  --color-soma-info: var(--soma-info);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --color-destructive: var(--destructive);
+}
+
+@layer base {
+  * {
+    outline: none;
+    border-color: var(--soma-border-gray);
+  }
+
+  body {
+    @apply bg-[var(--soma-bg-dark)] text-white overflow-x-hidden;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-image:
+      radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.06) 0%, transparent 28%),
+      radial-gradient(circle at 82% 14%, rgba(184, 184, 184, 0.06) 0%, transparent 24%),
+      linear-gradient(135deg, #050505 0%, #0c0c0c 45%, #070707 100%);
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--soma-purple-light) 0%, var(--soma-purple-secondary) 72%, var(--soma-purple-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.03em;
+    color: var(--soma-white);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.02em;
+    color: var(--soma-white);
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--soma-white);
+  }
+
+  p {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--soma-white);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 46%),
+      radial-gradient(circle at 78% 80%, rgba(184, 184, 184, 0.05) 0%, transparent 42%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.glass {
+  backdrop-filter: blur(14px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--voulgan-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 48px rgba(0, 0, 0, 0.34);
+}
+
+.glass-hover {
+  transition: all 0.3s ease;
+}
+
+.glass-hover:hover {
+  backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 52px rgba(0, 0, 0, 0.52),
+    0 0 24px rgba(255, 255, 255, 0.08);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, var(--soma-purple-light) 0%, var(--soma-purple-secondary) 55%, #5f5f5f 100%);
+}
+
+.gradient-purple-glow {
+  background: linear-gradient(135deg, var(--soma-purple-light) 0%, var(--soma-purple-secondary) 55%, #5f5f5f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 26px rgba(255, 255, 255, 0.12);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+}

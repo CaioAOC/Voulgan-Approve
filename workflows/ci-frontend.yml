@@ -1,0 +1,33 @@
+name: CI Frontend
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build project
+        run: npm run build
+        env:
+          VITE_API_BASE_URL: http://localhost:3000
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+          VITE_AUTH_GOOGLE_ENDPOINT: /api/auth/google
+          VITE_DRIVE_SYNC_ENDPOINT: /api/drive/sync
+          VITE_DRIVE_CLIENT_FOLDER_ENDPOINT: /api/drive/client-folders
